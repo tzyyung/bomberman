@@ -400,4 +400,54 @@ class Player:
     def render(self, screen):
         """渲染玩家"""
         if self.alive:
+            # 如果有防護罩，先繪製防護罩圓形
+            if self.has_shield:
+                self._render_shield(screen)
+            
+            # 繪製玩家
             screen.blit(self.surface, self.rect)
+    
+    def _render_shield(self, screen):
+        """
+        渲染防護罩效果
+        
+        Args:
+            screen: Pygame螢幕表面
+            
+        功能:
+        1. 在玩家外圍繪製半透明圓形
+        2. 使用紫色邊框表示防護罩
+        3. 添加閃爍效果增強視覺效果
+        """
+        # 計算防護罩圓形的中心位置
+        center_x = self.pixel_x
+        center_y = self.pixel_y
+        
+        # 防護罩圓形半徑（比玩家稍大）
+        shield_radius = PLAYER_SIZE // 2 + 8
+        
+        # 計算防護罩的閃爍效果
+        # 使用時間來創建閃爍動畫
+        current_time = time.time() * 1000
+        time_since_activation = current_time - self.shield_start_time
+        
+        # 閃爍頻率：每500毫秒閃爍一次
+        flash_cycle = (time_since_activation % 1000) / 1000.0
+        alpha = int(128 + 127 * abs(flash_cycle - 0.5) * 2)  # 128-255之間變化
+        
+        # 創建防護罩表面
+        shield_surface = pygame.Surface((shield_radius * 2, shield_radius * 2), pygame.SRCALPHA)
+        
+        # 繪製外圈（較粗的邊框）
+        pygame.draw.circle(shield_surface, (PURPLE[0], PURPLE[1], PURPLE[2], alpha), 
+                          (shield_radius, shield_radius), shield_radius, 4)
+        
+        # 繪製內圈（較細的邊框）
+        pygame.draw.circle(shield_surface, (255, 255, 255, alpha), 
+                          (shield_radius, shield_radius), shield_radius - 2, 2)
+        
+        # 計算防護罩在螢幕上的位置
+        shield_rect = shield_surface.get_rect(center=(center_x, center_y))
+        
+        # 將防護罩繪製到螢幕上
+        screen.blit(shield_surface, shield_rect)
