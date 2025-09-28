@@ -106,7 +106,7 @@ class UISystem:
         self.screen.blit(controls_text, controls_rect)
         
         # 特殊能力說明
-        special_text = self.font_small.render("Shift踢炸彈，Q/=遙控引爆（需道具）", True, GRAY)
+        special_text = self.font_small.render("Shift踢炸彈，Q//遙控引爆（需道具）", True, GRAY)
         special_rect = special_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 80))
         self.screen.blit(special_text, special_rect)
     

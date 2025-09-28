@@ -106,6 +106,6 @@ KEY_MAPPING = {
         'right': pygame.K_RIGHT, # 右箭頭鍵 - 向右移動
         'bomb': pygame.K_RETURN, # Enter鍵 - 放置炸彈
         'kick': pygame.K_RSHIFT, # 右Shift鍵 - 踢炸彈
-        'remote': pygame.K_EQUALS # 等號鍵 - 遙控引爆炸彈
+        'remote': pygame.K_SLASH  # 斜線鍵 - 遙控引爆炸彈
     }
 }

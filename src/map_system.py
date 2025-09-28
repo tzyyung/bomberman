@@ -50,7 +50,7 @@ class MapSystem:
         self.tile_images = {
             TILE_EMPTY: self._create_tile_surface(LIGHT_BROWN),  # 空地 - 淺棕色
             TILE_HARD_WALL: self._create_tile_surface(DARK_GRAY),  # 硬牆 - 深灰色
-            TILE_SOFT_WALL: self._create_tile_surface(BROWN),  # 軟牆 - 棕色
+            TILE_SOFT_WALL: self._create_tile_surface(DARK_GRAY),  # 軟牆 - 棕色
             TILE_BOMB: self._create_tile_surface(BLACK),  # 炸彈 - 黑色
             TILE_EXPLOSION: self._create_tile_surface(RED),  # 爆炸 - 紅色
             TILE_POWERUP: self._create_tile_surface(YELLOW)  # 道具 - 黃色
