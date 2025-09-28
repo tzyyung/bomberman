@@ -148,8 +148,8 @@ class UISystem:
         
         # 特殊能力
         abilities = []
-        if player.can_kick:
-            abilities.append("踢炸彈")
+        if player.kick_distance > 0:
+            abilities.append(f"踢炸彈({player.kick_distance}格)")
         if player.can_pierce:
             abilities.append("穿透軟牆")
         if player.can_remote:

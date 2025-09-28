@@ -56,7 +56,7 @@ class Player:
         self.bomb_power = 1  # 炸彈威力（爆炸範圍）
         
         # 特殊能力
-        self.can_kick = False  # 是否可以踢炸彈
+        self.kick_distance = 0  # 踢炸彈距離（格數）
         self.can_pierce = False  # 炸彈是否可以穿透軟牆
         self.can_remote = False  # 是否可以遙控引爆炸彈
         
@@ -187,7 +187,7 @@ class Player:
             self._place_bomb(bomb_system, map_system, audio_system)
         
         # 處理踢炸彈
-        if self.keys_pressed['kick'] and self.can_kick:
+        if self.keys_pressed['kick'] and self.kick_distance > 0:
             self._kick_bomb(bomb_system, map_system)
         
         # 處理遙控引爆炸彈
@@ -275,6 +275,10 @@ class Player:
     
     def _kick_bomb(self, bomb_system, map_system):
         """踢炸彈"""
+        # 檢查玩家是否有踢炸彈能力
+        if self.kick_distance <= 0:
+            return
+        
         # 檢查玩家面前是否有炸彈
         kick_direction = self._get_kick_direction()
         if kick_direction is None:
@@ -298,17 +302,46 @@ class Player:
         if bomb_to_kick is None:
             return
         
-        # 檢查炸彈是否可以踢到新位置
-        new_x = target_x + dx
-        new_y = target_y + dy
+        # 計算踢炸彈的最終位置
+        final_x, final_y = self._calculate_kick_destination(target_x, target_y, dx, dy, map_system, bomb_system)
         
-        # 檢查新位置是否在邊界內且可以踢炸彈到那裡
-        if (0 <= new_x < MAP_WIDTH and 0 <= new_y < MAP_HEIGHT and 
-            self._can_kick_bomb_to(new_x, new_y, map_system, bomb_system)):
+        if final_x != target_x or final_y != target_y:
+            # 踢炸彈到最終位置
+            bomb_system.kick_bomb(bomb_to_kick, final_x, final_y)
+            print(f"玩家{self.player_id}踢炸彈從({target_x}, {target_y})到({final_x}, {final_y})，距離{abs(final_x - target_x) + abs(final_y - target_y)}格")
+    
+    def _calculate_kick_destination(self, start_x, start_y, dx, dy, map_system, bomb_system):
+        """
+        計算踢炸彈的最終目的地
+        
+        Args:
+            start_x, start_y: 炸彈起始位置
+            dx, dy: 踢的方向
+            map_system: 地圖系統
+            bomb_system: 炸彈系統
             
-            # 踢炸彈到新位置
-            bomb_system.kick_bomb(bomb_to_kick, new_x, new_y)
-            print(f"玩家{self.player_id}踢炸彈從({target_x}, {target_y})到({new_x}, {new_y})")
+        Returns:
+            tuple: (final_x, final_y) 最終位置
+        """
+        current_x, current_y = start_x, start_y
+        max_distance = self.kick_distance
+        
+        # 沿著踢的方向移動，直到遇到障礙物或達到最大距離
+        for distance in range(1, max_distance + 1):
+            next_x = start_x + dx * distance
+            next_y = start_y + dy * distance
+            
+            # 檢查是否在邊界內
+            if not (0 <= next_x < MAP_WIDTH and 0 <= next_y < MAP_HEIGHT):
+                break
+            
+            # 檢查是否可以踢到這個位置
+            if not self._can_kick_bomb_to(next_x, next_y, map_system, bomb_system):
+                break
+            
+            current_x, current_y = next_x, next_y
+        
+        return current_x, current_y
     
     def _remote_explode_bomb(self, bomb_system, map_system, powerup_system, audio_system=None):
         """遙控引爆炸彈"""
@@ -361,7 +394,7 @@ class Player:
         elif powerup.type == POWERUP_SPEED:
             self.speed = min(self.speed + 0.2, 3.0)
         elif powerup.type == POWERUP_KICK:
-            self.can_kick = True
+            self.kick_distance = min(self.kick_distance + 1, 5)  # 最多累積5格距離
         elif powerup.type == POWERUP_PIERCE:
             self.can_pierce = True
         elif powerup.type == POWERUP_REMOTE:
