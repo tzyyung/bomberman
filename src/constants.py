@@ -96,8 +96,8 @@ KEY_MAPPING = {
         'left': pygame.K_a,      # A鍵 - 向左移動
         'right': pygame.K_d,     # D鍵 - 向右移動
         'bomb': pygame.K_SPACE,  # 空白鍵 - 放置炸彈
-        'kick': pygame.K_LSHIFT, # 左Shift鍵 - 踢炸彈
-        'remote': pygame.K_q     # Q鍵 - 遙控引爆炸彈
+        'kick': pygame.K_b,      # B鍵 - 踢炸彈
+        'remote': pygame.K_v     # V鍵 - 遙控引爆炸彈
     },
     'player2': {  # 玩家2的按鍵配置
         'up': pygame.K_UP,       # 上箭頭鍵 - 向上移動

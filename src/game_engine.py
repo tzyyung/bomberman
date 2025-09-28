@@ -149,7 +149,7 @@ class GameEngine:
             # 炸彈系統：處理炸彈爆炸、連鎖反應
             self.bomb_system.update(self.map_system, self.powerup_system, self.audio_system, self.player_system)
             # 道具系統：更新道具狀態
-            self.powerup_system.update()
+            self.powerup_system.update(self.map_system)
             
             # 恢復玩家炸彈數量
             # 確保玩家可以重新放置炸彈
