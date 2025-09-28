@@ -269,7 +269,10 @@ class Player:
     
     def _place_bomb(self, bomb_system, map_system, audio_system=None):
         """放置炸彈"""
-        if bomb_system.can_place_bomb(self.grid_x, self.grid_y) and self.bomb_count > 0:
+        # 檢查地圖位置是否可放置炸彈且沒有其他炸彈且有可用炸彈數量
+        if (map_system.can_place_bomb(self.grid_x, self.grid_y) and 
+            bomb_system.can_place_bomb(self.grid_x, self.grid_y) and 
+            self.bomb_count > 0):
             bomb_system.place_bomb(self.grid_x, self.grid_y, self.bomb_power, self.player_id, audio_system)
             # 不立即減少炸彈數量，讓遊戲引擎統一管理
     

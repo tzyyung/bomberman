@@ -336,11 +336,15 @@ class Player:
             audio_system: 音效系統，用於播放音效
             
         功能:
-        1. 檢查是否可以放置炸彈
-        2. 放置炸彈到當前位置
+        1. 檢查地圖位置是否可放置炸彈
+        2. 檢查是否沒有其他炸彈
+        3. 檢查是否有可用炸彈數量
+        4. 放置炸彈到當前位置
         """
-        # 檢查是否可以放置炸彈（位置空閒且有可用炸彈）
-        if bomb_system.can_place_bomb(self.grid_x, self.grid_y) and self.bomb_count > 0:
+        # 檢查地圖位置是否可放置炸彈且沒有其他炸彈且有可用炸彈數量
+        if (map_system.can_place_bomb(self.grid_x, self.grid_y) and 
+            bomb_system.can_place_bomb(self.grid_x, self.grid_y) and 
+            self.bomb_count > 0):
             # 放置炸彈
             bomb_system.place_bomb(self.grid_x, self.grid_y, self.bomb_power, self.player_id, audio_system)
             # 注意：不立即減少炸彈數量，讓遊戲引擎統一管理
