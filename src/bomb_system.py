@@ -144,8 +144,8 @@ class BombSystem:
         for bomb in self.bombs:
             bomb.update()
             
-            # 檢查是否該爆炸
-            if bomb.should_explode(current_time):
+            # 檢查是否該爆炸（正常計時或連鎖爆炸）
+            if bomb.should_explode(current_time) or bomb.chain_explode:
                 self._explode_bomb(bomb, map_system, powerup_system, audio_system, player_system)
                 bombs_to_remove.append(bomb)
         
@@ -217,15 +217,36 @@ class BombSystem:
             }
             self.explosions.append(explosion)
         
-        # 檢查連鎖爆炸
-        self._check_chain_explosions(bomb.grid_x, bomb.grid_y)
+        # 檢查連鎖爆炸 - 檢查爆炸範圍內的所有炸彈
+        self._check_chain_explosions(explosion_tiles)
     
-    def _check_chain_explosions(self, x, y):
-        """檢查連鎖爆炸"""
+    def _check_chain_explosions(self, explosion_tiles):
+        """
+        檢查連鎖爆炸
+        
+        Args:
+            explosion_tiles: 爆炸範圍內的所有瓦片座標列表
+            
+        功能:
+        1. 檢查爆炸範圍內是否有其他炸彈
+        2. 如果有，立即引爆這些炸彈
+        3. 觸發連鎖反應
+        """
+        bombs_to_explode = []
+        
+        # 找出爆炸範圍內的所有炸彈
         for bomb in self.bombs:
-            if bomb.grid_x == x and bomb.grid_y == y:
-                # 立即引爆
-                bomb.explode_immediately()
+            if not bomb.exploded:  # 只處理未爆炸的炸彈
+                for x, y in explosion_tiles:
+                    if bomb.grid_x == x and bomb.grid_y == y:
+                        bombs_to_explode.append(bomb)
+                        break  # 找到一個就夠了，避免重複
+        
+        # 引爆找到的炸彈
+        for bomb in bombs_to_explode:
+            bomb.explode_immediately()
+            # 標記為需要立即爆炸，在下一幀處理
+            bomb.chain_explode = True
     
     def _update_explosions(self, current_time, map_system):
         """更新爆炸效果"""

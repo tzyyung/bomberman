@@ -46,6 +46,7 @@ class Bomb:
         # 時間相關屬性
         self.place_time = time.time() * 1000  # 放置時間（毫秒）
         self.exploded = False  # 是否已爆炸
+        self.chain_explode = False  # 是否因連鎖反應需要爆炸
         
         # 玩家交互狀態
         self.owner_left = False  # 玩家是否已經離開過炸彈位置
