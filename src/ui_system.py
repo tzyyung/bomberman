@@ -154,6 +154,8 @@ class UISystem:
             abilities.append("穿透軟牆")
         if player.can_remote:
             abilities.append("遙控")
+        if player.has_shield:
+            abilities.append("🛡️防護罩")
         
         if abilities:
             # 檢查能力文字長度，如果太長則分行顯示

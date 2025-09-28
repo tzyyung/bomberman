@@ -239,8 +239,9 @@ class GameEngine:
             if player.alive:  # 只檢查存活的玩家
                 # 檢查玩家是否與炸彈爆炸區域碰撞
                 if self.bomb_system.check_explosion_collision(player.rect):
-                    player.die()  # 玩家死亡
-                    self.audio_system.play_death_sound()  # 播放死亡音效
+                    # 檢查玩家是否有防護罩保護
+                    if player.die():  # 如果玩家死亡（沒有防護罩）
+                        self.audio_system.play_death_sound()  # 播放死亡音效
                 
                 # 檢查玩家是否與道具碰撞
                 powerup = self.powerup_system.check_collision(player.rect)

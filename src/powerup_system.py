@@ -76,14 +76,15 @@ class PowerUpSystem:
         3. 將道具添加到道具列表
         """
         # 隨機選擇道具類型
-        # 所有6種道具類型都有相等的被選中機率
+        # 所有7種道具類型都有相等的被選中機率
         powerup_type = random.choice([
             POWERUP_FIRE,    # 火焰道具 - 增加炸彈威力
             POWERUP_BOMB,    # 炸彈道具 - 增加炸彈數量
             POWERUP_SPEED,   # 速度道具 - 增加移動速度
             POWERUP_KICK,    # 踢炸彈道具 - 可以踢炸彈
             POWERUP_PIERCE,  # 穿透道具 - 炸彈可穿透軟牆
-            POWERUP_REMOTE   # 遙控道具 - 可以遙控引爆炸彈
+            POWERUP_REMOTE,  # 遙控道具 - 可以遙控引爆炸彈
+            POWERUP_SHIELD   # 防護罩道具 - 10秒內無敵狀態
         ])
         
         # 創建道具對象

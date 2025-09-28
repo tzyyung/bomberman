@@ -85,6 +85,10 @@ class PowerUp:
             # 遙控道具：藍色背景，R字母
             self.surface.fill(BLUE)
             self._draw_text("R")  # Remote - 可以遙控引爆炸彈
+        elif self.type == POWERUP_SHIELD:
+            # 防護罩道具：紫色背景，H字母
+            self.surface.fill(PURPLE)
+            self._draw_text("H")  # Shield - 10秒內無敵狀態
     
     def _draw_text(self, text):
         """

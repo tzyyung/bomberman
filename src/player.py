@@ -12,6 +12,7 @@
 """
 
 import pygame  # Pygame遊戲開發庫
+import time    # 時間處理，用於防護罩計時
 from constants import *  # 導入遊戲常數
 
 class Player:
@@ -58,6 +59,11 @@ class Player:
         self.can_kick = False  # 是否可以踢炸彈
         self.can_pierce = False  # 炸彈是否可以穿透軟牆
         self.can_remote = False  # 是否可以遙控引爆炸彈
+        
+        # 防護罩狀態
+        self.has_shield = False  # 是否有防護罩
+        self.shield_start_time = 0  # 防護罩開始時間
+        self.shield_duration = 10000  # 防護罩持續時間（毫秒）
         
         # 移動狀態
         self.moving = False  # 是否正在移動
@@ -162,6 +168,9 @@ class Player:
         """更新玩家狀態"""
         if not self.alive:
             return
+        
+        # 更新防護罩狀態
+        self.update_shield()
         
         # 記錄移動前的位置
         old_x, old_y = self.grid_x, self.grid_y
@@ -357,10 +366,36 @@ class Player:
             self.can_pierce = True
         elif powerup.type == POWERUP_REMOTE:
             self.can_remote = True
+        elif powerup.type == POWERUP_SHIELD:
+            self.activate_shield()
+    
+    def activate_shield(self):
+        """激活防護罩"""
+        self.has_shield = True
+        self.shield_start_time = time.time() * 1000  # 記錄開始時間（毫秒）
+        print(f"🛡️ 玩家{self.player_id}獲得防護罩保護！")
+    
+    def update_shield(self):
+        """更新防護罩狀態"""
+        if self.has_shield:
+            current_time = time.time() * 1000
+            if current_time - self.shield_start_time >= self.shield_duration:
+                self.has_shield = False
+                print(f"🛡️ 玩家{self.player_id}防護罩失效！")
+    
+    def is_invulnerable(self):
+        """檢查是否處於無敵狀態"""
+        return self.has_shield
     
     def die(self):
         """玩家死亡"""
+        # 如果有防護罩，則不會死亡
+        if self.has_shield:
+            print(f"🛡️ 玩家{self.player_id}受到防護罩保護，免疫傷害！")
+            return False
+        
         self.alive = False
+        return True
     
     def render(self, screen):
         """渲染玩家"""
