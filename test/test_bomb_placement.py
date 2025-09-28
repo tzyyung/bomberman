@@ -10,7 +10,7 @@ import pygame
 import time
 
 # 添加src目錄到Python路徑
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 def test_bomb_placement_movement():
     """測試炸彈放置後玩家移動功能"""

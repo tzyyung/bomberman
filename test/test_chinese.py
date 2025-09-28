@@ -8,7 +8,7 @@ import sys
 import os
 
 # 添加src目錄到Python路徑
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 def test_chinese_ui():
     """測試中文UI顯示"""

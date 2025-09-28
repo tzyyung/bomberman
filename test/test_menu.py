@@ -9,7 +9,7 @@ import os
 import pygame
 
 # 添加src目錄到Python路徑
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 def test_menu_functionality():
     """測試主選單功能"""

@@ -10,7 +10,7 @@ import pygame
 import time
 
 # 添加src目錄到Python路徑
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 def test_powerup_display():
     """測試道具顯示功能"""

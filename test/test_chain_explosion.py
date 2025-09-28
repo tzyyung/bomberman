@@ -10,7 +10,7 @@ import sys
 import os
 
 # 添加src目錄到路徑
-sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 from src.constants import *
 from src.bomb_system import BombSystem

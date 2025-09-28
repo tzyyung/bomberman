@@ -10,7 +10,7 @@ import pygame
 import time
 
 # 添加src目錄到Python路徑
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 def test_explosion_and_wall_destruction():
     """測試炸彈爆炸和牆壁摧毀功能"""

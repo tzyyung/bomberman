@@ -11,7 +11,7 @@ import os
 import time
 
 # 添加src目錄到路徑
-sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 # 先導入pygame
 import pygame

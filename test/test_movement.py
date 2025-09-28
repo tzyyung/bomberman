@@ -9,7 +9,7 @@ import os
 import pygame
 
 # 添加src目錄到Python路徑
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 def test_movement():
     """測試玩家移動功能"""
